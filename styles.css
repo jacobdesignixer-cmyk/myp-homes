@@ -1,0 +1,1859 @@
+/* ==========================================================================
+   MVP Home Inspections — Modern Architectural Glass & Curvy-Edge Design System
+   Inspired by Apex Arc & Nestico mockups + MVP Brand Identity (#0B2545)
+   ========================================================================== */
+
+:root {
+  /* Brand & Architectural Palette */
+  --mvp-navy-950: #061326;
+  --mvp-navy-900: #0b2545;
+  --mvp-navy-800: #13315c;
+  --mvp-blue-600: #1d4ed8;
+  --mvp-blue-500: #2563eb;
+  --mvp-sky-400: #38bdf8;
+  --mvp-sky-100: #dbeafe;
+  --mvp-sky-50: #eff6ff;
+  --mvp-mint-500: #10b981;
+  --mvp-mint-100: #d1fae5;
+  --mvp-amber-400: #f59e0b;
+
+  /* Canvas & Surfaces */
+  --bg-canvas: #dfe9f5;
+  --bg-surface: #ffffff;
+  --bg-dark-card: #0b1628;
+  --text-primary: #0b1628;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Glassmorphism Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.68);
+  --glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --glass-bg-dark: rgba(11, 22, 40, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.82);
+  --glass-border-subtle: rgba(15, 23, 42, 0.08);
+  --glass-shadow: 0 20px 50px -12px rgba(11, 37, 69, 0.14),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --glass-shadow-dark: 0 24px 50px -12px rgba(6, 19, 38, 0.45),
+                       inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+  /* Curvy Edge Geometry */
+  --radius-xl: 36px;
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-pill: 9999px;
+  --fillet: 28px;
+
+  /* Typography & Motion */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --container-max: 1320px;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 96px;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(at 50% 42%, rgba(56, 189, 248, 0.14) 0px, transparent 52%),
+    radial-gradient(at 88% 68%, rgba(37, 99, 235, 0.11) 0px, transparent 48%),
+    radial-gradient(at 14% 84%, rgba(16, 185, 129, 0.09) 0px, transparent 46%),
+    linear-gradient(180deg, #dfe9f5 0%, #dbe6f4 48%, #e4edf8 100%);
+  background-attachment: fixed;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mvp-blue-500);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--container-max));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   High-Quality Glass Surface Utilities
+   ========================================================================== */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-panel-dark {
+  background: var(--glass-bg-dark);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--glass-shadow-dark);
+  color: #ffffff;
+}
+
+.glass-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px -6px rgba(11, 37, 69, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--mvp-navy-900);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.28s var(--ease-out-expo), background 0.25s ease;
+}
+
+.glass-panel-dark .glass-pill {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--mvp-navy-900);
+}
+
+.glass-pill:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* ==========================================================================
+   Sticky Full-Width Glass Navbar
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 100;
+  padding-inline: 0;
+  margin-bottom: 1.35rem;
+}
+
+.nav-shell {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.72rem clamp(1.25rem, 3.5vw, 3rem);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 32px -12px rgba(11, 37, 69, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.brand-logo-wrap {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 0.28rem 0.65rem;
+  border-radius: 14px;
+  border: 1px solid rgba(11, 37, 69, 0.08);
+  box-shadow: 0 4px 12px rgba(11, 37, 69, 0.06);
+}
+
+.brand-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-meta {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .brand-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .brand-meta strong {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--mvp-navy-900);
+    letter-spacing: 0.01em;
+  }
+  .brand-meta span {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.nav-links a {
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--mvp-navy-900);
+  background: rgba(11, 37, 69, 0.06);
+}
+
+@media (min-width: 960px) {
+  .nav-links {
+    display: flex;
+  }
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: var(--radius-pill);
+  padding: 0.72rem 1.35rem;
+  transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease, background 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--mvp-navy-900) 0%, var(--mvp-navy-800) 55%, var(--mvp-blue-600) 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 26px -8px rgba(11, 37, 69, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -8px rgba(29, 78, 216, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-dark {
+  background: var(--bg-dark-card);
+  color: #ffffff;
+  box-shadow: 0 14px 28px -8px rgba(11, 22, 40, 0.4);
+}
+
+.btn-dark:hover {
+  transform: translateY(-2px);
+  background: var(--mvp-navy-900);
+}
+
+.btn-phone {
+  display: none;
+  padding: 0.66rem 1.05rem;
+  font-size: 0.85rem;
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--mvp-navy-900);
+  border: 1px solid rgba(37, 99, 235, 0.16);
+}
+
+.btn-phone:hover {
+  background: rgba(37, 99, 235, 0.14);
+}
+
+@media (min-width: 640px) {
+  .btn-phone {
+    display: inline-flex;
+  }
+}
+
+.mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(11, 37, 69, 0.06);
+  color: var(--mvp-navy-900);
+}
+
+@media (min-width: 960px) {
+  .mobile-menu-btn {
+    display: none;
+  }
+}
+
+/* Mobile Nav Drawer */
+.mobile-drawer {
+  display: none;
+  max-width: var(--container-max);
+  margin: 0.5rem auto 0;
+  padding: 1.15rem;
+  border-radius: 26px;
+}
+
+.mobile-drawer.open {
+  display: block;
+}
+
+.mobile-drawer ul {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.mobile-drawer a {
+  display: block;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  font-weight: 600;
+  color: var(--mvp-navy-900);
+}
+
+.mobile-drawer a:hover {
+  background: rgba(11, 37, 69, 0.06);
+}
+
+/* ==========================================================================
+   HERO SECTION — Signature Curvy-Edge Cutout Architecture
+   Combines Nestico top-left & bottom-right cutouts + Apex Arc bottom-left CTA notch
+   ========================================================================== */
+.hero-section {
+  padding-top: 0.5rem;
+  padding-bottom: 2rem;
+}
+
+.hero-frame {
+  position: relative;
+  border-radius: var(--radius-xl);
+  background: var(--mvp-navy-950);
+  min-height: 610px;
+  overflow: hidden;
+  box-shadow: 0 32px 70px -20px rgba(11, 37, 69, 0.28);
+}
+
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transform: scale(1.01);
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(6, 19, 38, 0.22) 0%, rgba(6, 19, 38, 0.08) 45%, rgba(6, 19, 38, 0.68) 100%),
+    linear-gradient(90deg, rgba(6, 19, 38, 0.55) 0%, rgba(6, 19, 38, 0.1) 55%, rgba(6, 19, 38, 0.28) 100%);
+  pointer-events: none;
+}
+
+/* Top-left Curvy Cutout Tab (Nestico style) */
+.hero-notch-tl {
+  position: relative;
+  z-index: 4;
+  display: inline-block;
+  max-width: min(560px, 100%);
+  background: var(--bg-canvas);
+  padding: 0.5rem 2.2rem 1.75rem 0.75rem;
+  border-bottom-right-radius: 34px;
+}
+
+/* Concave fillet curves merging top-left cutout into hero frame */
+.hero-notch-tl::before,
+.hero-notch-tl::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+}
+
+.hero-notch-tl::before {
+  top: 0;
+  right: -30px;
+  background: radial-gradient(circle at 100% 100%, transparent 29.5px, var(--bg-canvas) 30px);
+}
+
+.hero-notch-tl::after {
+  left: 0;
+  bottom: -30px;
+  background: radial-gradient(circle at 100% 100%, transparent 29.5px, var(--bg-canvas) 30px);
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mvp-blue-600);
+  background: var(--mvp-sky-50);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.7rem;
+}
+
+.hero-eyebrow .live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mvp-mint-500);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+  color: var(--mvp-navy-900);
+}
+
+.hero-title .accent-word {
+  color: var(--mvp-blue-600);
+  position: relative;
+  display: inline-block;
+}
+
+/* Top-Right Floating Glass Pills */
+.hero-pills-tr {
+  position: absolute;
+  top: 1.45rem;
+  right: 1.5rem;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  max-width: 440px;
+}
+
+/* Mid-Left Translucent Glass Highlights */
+.hero-glass-center {
+  position: relative;
+  z-index: 3;
+  padding: 5.5rem 2rem 7.5rem 2rem;
+  max-width: 580px;
+}
+
+.hero-glass-tagline {
+  display: inline-block;
+  padding: 1.15rem 1.45rem;
+  border-radius: 24px;
+  background: rgba(11, 22, 40, 0.48);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  box-shadow: 0 20px 44px -12px rgba(6, 19, 38, 0.45);
+}
+
+.hero-glass-tagline p {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
+  margin-bottom: 0.65rem;
+}
+
+.hero-mini-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hero-mini-badge {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-pill);
+}
+
+/* Bottom-Left Curvy Cutout CTA Notch (Apex Arc signature!) */
+.hero-notch-bl {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 4;
+  background: var(--bg-canvas);
+  padding: 1.15rem 1.45rem 0.4rem 0.4rem;
+  border-top-right-radius: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.hero-notch-bl::before,
+.hero-notch-bl::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+}
+
+.hero-notch-bl::before {
+  top: -30px;
+  left: 0;
+  background: radial-gradient(circle at 100% 0%, transparent 29.5px, var(--bg-canvas) 30px);
+}
+
+.hero-notch-bl::after {
+  right: -30px;
+  bottom: 0;
+  background: radial-gradient(circle at 100% 0%, transparent 29.5px, var(--bg-canvas) 30px);
+}
+
+/* Bottom-Right Curvy Cutout Glass Info Card (Nestico signature!) */
+.hero-notch-br {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  width: min(440px, 44%);
+  background: var(--bg-canvas);
+  padding: 1.15rem 0.5rem 0.5rem 1.35rem;
+  border-top-left-radius: 34px;
+}
+
+.hero-notch-br::before,
+.hero-notch-br::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+}
+
+.hero-notch-br::before {
+  top: -30px;
+  right: 0;
+  background: radial-gradient(circle at 0% 0%, transparent 29.5px, var(--bg-canvas) 30px);
+}
+
+.hero-notch-br::after {
+  left: -30px;
+  bottom: 0;
+  background: radial-gradient(circle at 0% 0%, transparent 29.5px, var(--bg-canvas) 30px);
+}
+
+.hero-br-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.25rem;
+  border-radius: 24px;
+}
+
+.hero-br-card p {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+.hero-br-card strong {
+  color: var(--mvp-navy-900);
+}
+
+.circle-arrow-btn {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mvp-sky-50);
+  color: var(--mvp-blue-600);
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  transition: transform 0.28s var(--ease-out-expo), background 0.25s ease, color 0.25s ease;
+}
+
+.circle-arrow-btn:hover {
+  transform: scale(1.06) rotate(-12deg);
+  background: var(--mvp-navy-900);
+  color: #ffffff;
+}
+
+@media (max-width: 980px) {
+  .hero-pills-tr {
+    position: static;
+    padding: 1rem 1.25rem 0;
+    justify-content: flex-start;
+  }
+  .hero-glass-center {
+    padding: 2rem 1.25rem 2rem;
+  }
+  .hero-notch-bl,
+  .hero-notch-br {
+    position: static;
+    width: 100%;
+    border-radius: 24px;
+    margin: 0.75rem 1.25rem 1.25rem;
+    width: calc(100% - 2.5rem);
+  }
+  .hero-notch-bl::before,
+  .hero-notch-bl::after,
+  .hero-notch-br::before,
+  .hero-notch-br::after {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   METRICS STRIP (Nestico 5-Column Strip + Glass Hover)
+   ========================================================================== */
+.metrics-section {
+  padding: 1.25rem 0 3.5rem;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.metric-card {
+  padding: 1.35rem 1.4rem;
+  border-radius: 24px;
+  transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-4px);
+}
+
+.metric-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--mvp-navy-900);
+  line-height: 1.1;
+}
+
+.metric-label {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+  .metrics-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   WHO WE ARE / ABOUT SECTION (Nestico Curvy Cutout Photo + Editorial Pillars)
+   ========================================================================== */
+.section-pad {
+  padding: 4.5rem 0;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mvp-blue-600);
+  margin-bottom: 0.85rem;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--mvp-navy-900);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.02fr 1.15fr;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: center;
+}
+
+.about-visual {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--mvp-navy-900);
+  box-shadow: 0 28px 60px -18px rgba(11, 37, 69, 0.25);
+  aspect-ratio: 4 / 3.35;
+}
+
+.about-visual img.about-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Top-left curvy cutout on About photo (Nestico style) */
+.about-notch-tl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  background: var(--bg-canvas);
+  padding: 0.35rem 1.25rem 1rem 0.35rem;
+  border-bottom-right-radius: 30px;
+}
+
+.about-notch-tl::before,
+.about-notch-tl::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+}
+
+.about-notch-tl::before {
+  top: 0;
+  right: -28px;
+  background: radial-gradient(circle at 100% 100%, transparent 27.5px, var(--bg-canvas) 28px);
+}
+
+.about-notch-tl::after {
+  left: 0;
+  bottom: -28px;
+  background: radial-gradient(circle at 100% 100%, transparent 27.5px, var(--bg-canvas) 28px);
+}
+
+.bbb-glass-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 20px;
+}
+
+.bbb-glass-badge img {
+  height: 30px;
+  width: auto;
+}
+
+.bbb-glass-badge span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--mvp-navy-900);
+  line-height: 1.2;
+}
+
+/* Bottom-right floating glass card on About photo */
+.about-float-br {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  padding: 1rem 1.2rem;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.about-float-br strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.about-float-br small {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Editorial Copy with Inline Pill Highlights (Nestico style) */
+.editorial-lead {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--mvp-navy-900);
+  letter-spacing: -0.015em;
+  margin-bottom: 1.45rem;
+}
+
+.editorial-lead .brand-highlight {
+  color: var(--mvp-blue-600);
+  font-weight: 700;
+}
+
+.inline-pill-blue {
+  display: inline-block;
+  padding: 0.1rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  color: var(--mvp-navy-900);
+  font-weight: 700;
+}
+
+.inline-pill-mint {
+  display: inline-block;
+  padding: 0.1rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--mvp-mint-100);
+  color: #065f46;
+  font-weight: 700;
+}
+
+.about-body-text {
+  font-size: 1.03rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.65rem;
+}
+
+.trust-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.85rem;
+}
+
+.avatar-trust-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.6rem 1.15rem 0.6rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+.avatar-stack {
+  display: flex;
+}
+
+.avatar-stack span {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  margin-left: -9px;
+}
+
+.avatar-stack span:first-child {
+  margin-left: 0;
+  background: var(--mvp-navy-900);
+}
+.avatar-stack span:nth-child(2) {
+  background: var(--mvp-blue-600);
+}
+.avatar-stack span:nth-child(3) {
+  background: var(--mvp-mint-500);
+}
+
+@media (max-width: 920px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   SERVICES WE PROVIDE (Apex Arc 4-Card Numbered Row + System Bento Bar)
+   ========================================================================== */
+.section-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+  flex-wrap: wrap;
+}
+
+.carousel-controls {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.icon-circle-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-bg-strong);
+  border: 1px solid rgba(11, 37, 69, 0.12);
+  color: var(--mvp-navy-900);
+  transition: all 0.25s ease;
+}
+
+.icon-circle-btn:hover,
+.icon-circle-btn.active-dark {
+  background: var(--bg-dark-card);
+  color: #ffffff;
+  border-color: var(--bg-dark-card);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+  border-radius: 30px;
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 55px -16px rgba(11, 37, 69, 0.2);
+}
+
+.service-img-wrap {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.1;
+  background: var(--mvp-navy-900);
+}
+
+.service-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-out-expo);
+}
+
+.service-card:hover .service-img-wrap img {
+  transform: scale(1.06);
+}
+
+.service-num-badge {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: rgba(11, 22, 40, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.service-body {
+  padding: 1.1rem 0.6rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.service-body h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--mvp-navy-900);
+  margin-bottom: 0.45rem;
+}
+
+.service-body p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 6-System Assessment Glass Strip */
+.systems-strip {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 30px;
+}
+
+.systems-strip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.systems-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.system-tile {
+  padding: 1rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(11, 37, 69, 0.08);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.system-tile:hover {
+  background: #ffffff;
+  transform: translateY(-3px);
+}
+
+.system-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--mvp-sky-50);
+  color: var(--mvp-blue-600);
+  margin-bottom: 0.7rem;
+}
+
+.system-tile h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--mvp-navy-900);
+  margin-bottom: 0.25rem;
+}
+
+.system-tile p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 1100px) {
+  .systems-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .systems-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   CURVY WAVE / ARCHED SECTION BAND — Pricing & Property Tiers
+   ========================================================================== */
+.curvy-band {
+  position: relative;
+  background: linear-gradient(160deg, #071324 0%, #0b2545 55%, #113569 100%);
+  color: #ffffff;
+  border-radius: 44px;
+  padding: 4.5rem 0;
+  margin-inline: clamp(0.5rem, 2vw, 1.5rem);
+  overflow: hidden;
+  box-shadow: 0 36px 80px -24px rgba(6, 19, 38, 0.45);
+}
+
+.curvy-band::before,
+.curvy-band::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.curvy-band::before {
+  width: 460px;
+  height: 460px;
+  top: -180px;
+  right: -120px;
+  background: rgba(56, 189, 248, 0.22);
+}
+
+.curvy-band::after {
+  width: 380px;
+  height: 380px;
+  bottom: -160px;
+  left: -100px;
+  background: rgba(16, 185, 129, 0.16);
+}
+
+.curvy-band .section-kicker {
+  color: var(--mvp-sky-400);
+}
+
+.curvy-band .section-heading {
+  color: #ffffff;
+}
+
+.pricing-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+}
+
+.price-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 1.5rem;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.3s var(--ease-out-expo), background 0.3s ease;
+}
+
+.price-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.price-card.featured {
+  background: linear-gradient(165deg, rgba(37, 99, 235, 0.36) 0%, rgba(255, 255, 255, 0.14) 100%);
+  border-color: rgba(125, 211, 252, 0.55);
+}
+
+.price-badge {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  color: #e0f2fe;
+  margin-bottom: 1rem;
+  white-space: nowrap;
+}
+
+.price-card.featured .price-badge {
+  background: var(--mvp-sky-400);
+  color: var(--mvp-navy-950);
+}
+
+.price-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.price-amount {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.price-amount small {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.price-features {
+  list-style: none;
+  margin: 1.2rem 0 1.6rem;
+  display: grid;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.price-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.87rem;
+  color: #e2e8f0;
+}
+
+.price-features svg {
+  color: var(--mvp-mint-500);
+  flex-shrink: 0;
+}
+
+.btn-glass-light {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--mvp-navy-900);
+  font-weight: 700;
+}
+
+.btn-glass-light:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1080px) {
+  .pricing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   INSPECTION PORTFOLIO / CHICAGO BENTO GRID (Apex Arc Style)
+   ========================================================================== */
+.bento-portfolio {
+  display: grid;
+  grid-template-columns: 0.95fr 1.1fr 1fr;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.bento-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.bento-photo-card {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  min-height: 250px;
+  background: var(--mvp-navy-900);
+  box-shadow: 0 20px 44px -16px rgba(11, 37, 69, 0.22);
+}
+
+.bento-photo-card.tall {
+  height: 100%;
+  min-height: 440px;
+}
+
+.bento-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.bento-photo-card:hover img {
+  transform: scale(1.05);
+}
+
+.bento-glass-caption {
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  padding: 0.85rem 1.05rem;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.bento-glass-caption strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.bento-glass-caption span {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 960px) {
+  .bento-portfolio {
+    grid-template-columns: 1fr;
+  }
+  .bento-photo-card.tall {
+    min-height: 300px;
+  }
+}
+
+/* ==========================================================================
+   WORK PROCESS (Apex Arc 4 Alternating Rounded Step Cards)
+   ========================================================================== */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.process-card {
+  padding: 1.85rem 1.5rem;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 245px;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.process-card:hover {
+  transform: translateY(-5px);
+}
+
+.process-card.dark-step {
+  background: var(--bg-dark-card);
+  color: #ffffff;
+  box-shadow: 0 24px 50px -16px rgba(11, 22, 40, 0.38);
+}
+
+.process-card.dark-step p {
+  color: #cbd5e1;
+}
+
+.process-num {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.9;
+  margin-bottom: 1.5rem;
+}
+
+.process-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.process-card p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   REVIEWS (Real Google Reviews from mvphomeinspections.com)
+   ========================================================================== */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.review-card {
+  padding: 1.65rem;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.review-stars {
+  color: var(--mvp-amber-400);
+  letter-spacing: 2px;
+  font-size: 0.95rem;
+}
+
+.review-quote {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(11, 37, 69, 0.08);
+  padding-top: 0.85rem;
+}
+
+.review-author strong {
+  font-size: 0.92rem;
+  color: var(--mvp-navy-900);
+}
+
+.review-author span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 960px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   SERVICE AREAS & FAQ (Curvy Glass Panels + Native Accordion)
+   ========================================================================== */
+.areas-faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.areas-panel,
+.faq-panel {
+  padding: 2rem;
+  border-radius: 34px;
+}
+
+.areas-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.city-search {
+  width: 100%;
+  padding: 0.82rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(11, 37, 69, 0.14);
+  background: rgba(255, 255, 255, 0.9);
+  font-family: inherit;
+  font-size: 0.9rem;
+  margin: 1rem 0;
+}
+
+.city-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.5rem;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.city-chip {
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(11, 37, 69, 0.1);
+  color: var(--mvp-navy-900);
+  transition: all 0.2s ease;
+}
+
+.city-chip.primary-hub {
+  background: var(--mvp-navy-900);
+  color: #ffffff;
+  border-color: var(--mvp-navy-900);
+}
+
+.city-chip:hover {
+  background: var(--mvp-sky-50);
+  color: var(--mvp-blue-600);
+}
+
+.city-chip.primary-hub:hover {
+  background: var(--mvp-blue-600);
+  color: #ffffff;
+}
+
+.faq-list {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.25rem;
+}
+
+.faq-item {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(11, 37, 69, 0.08);
+  overflow: hidden;
+  transition: background 0.25s ease;
+}
+
+.faq-item[open] {
+  background: #ffffff;
+  box-shadow: 0 12px 28px -12px rgba(11, 37, 69, 0.14);
+}
+
+.faq-item summary {
+  list-style: none;
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--mvp-navy-900);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--mvp-blue-600);
+  transition: transform 0.25s ease;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-answer {
+  padding: 0 1.25rem 1.1rem;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 960px) {
+  .areas-faq-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   CURVY ARCHITECTURAL FOOTER (Apex Arc Rounded Dark Footer)
+   ========================================================================== */
+.site-footer {
+  background: var(--bg-dark-card);
+  color: #e2e8f0;
+  border-radius: 44px 44px 0 0;
+  padding: 4.25rem 0 2rem;
+  margin-top: 3rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr 1fr 1.1fr;
+  gap: 2.25rem;
+  padding-bottom: 2.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-logo-box {
+  display: inline-block;
+  background: #ffffff;
+  padding: 0.55rem 0.95rem;
+  border-radius: 18px;
+  margin-bottom: 1rem;
+}
+
+.footer-logo-box img {
+  height: 44px;
+  width: auto;
+}
+
+.footer-col h4 {
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: #94a3b8;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.6rem;
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+@media (max-width: 920px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   NATIVE <dialog> APPOINTMENT MODAL (Glassmorphism + Modern Form Validation)
+   ========================================================================== */
+dialog.booking-dialog {
+  margin: auto;
+  border: none;
+  padding: 0;
+  width: min(94vw, 680px);
+  max-height: 90vh;
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 36px 90px -20px rgba(6, 19, 38, 0.45);
+  overflow-y: auto;
+}
+
+dialog.booking-dialog::backdrop {
+  background: rgba(6, 19, 38, 0.56);
+  backdrop-filter: blur(8px);
+}
+
+.dialog-inner {
+  padding: 2rem;
+}
+
+.dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.dialog-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--mvp-navy-900);
+}
+
+.dialog-close {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(11, 37, 69, 0.08);
+  color: var(--mvp-navy-900);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease;
+}
+
+.dialog-close:hover {
+  background: rgba(11, 37, 69, 0.14);
+}
+
+.booking-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-field.full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--mvp-navy-900);
+}
+
+.form-field input,
+.form-field select {
+  padding: 0.72rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid rgba(11, 37, 69, 0.16);
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  outline: none;
+  border-color: var(--mvp-blue-500);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-field input:user-invalid {
+  border-color: #dc2626;
+}
+
+.form-field input:user-valid {
+  border-color: var(--mvp-mint-500);
+}
+
+.booking-confirmation {
+  display: none;
+  padding: 1.5rem;
+  border-radius: 22px;
+  background: var(--mvp-mint-100);
+  color: #065f46;
+  margin-top: 1rem;
+}
+
+.booking-confirmation.visible {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .booking-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Scroll Reveal & Reduced Motion Respect
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
